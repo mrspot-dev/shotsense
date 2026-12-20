@@ -1,0 +1,57 @@
+[package]
+name = "shotsense"
+version = "1.3.0"
+description = "Ultrafast screenshot-to-Claude tool"
+authors = ["Elias Foerg"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "shotsense_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+tokio = { version = "1", features = ["full"] }
+screenshots = "0.8"
+futures-util = "0.3"
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = "0.4.44"
+arboard = { version = "3", features = ["image-data"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+    "Foundation",
+    "Foundation_Collections",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+] }
+
+# Xcode 27.1's strip leaves a mis-aligned LINKEDIT string pool in dylibs built
+# for macOS 14.0 (minimumSystemVersion, set by the Tauri CLI as
+# MACOSX_DEPLOYMENT_TARGET). dyld then refuses to load the proc-macro dylibs
+# and rustc reports E0463. Build scripts and proc macros stay unstripped; the
+# app binary itself is unaffected.
+[profile.release.build-override]
+strip = false

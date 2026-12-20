@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+/build
+/.svelte-kit
+/package
+
+# Rust
+src-tauri/target/
+src-tauri/gen/schemas
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+
+# Tauri
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.deb
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Distribution bundles (built artifacts)
+dist-gumroad/
