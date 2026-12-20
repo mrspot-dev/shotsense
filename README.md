@@ -22,7 +22,7 @@ No API key is needed for this. If you add your own Anthropic key, you can also a
 
 ## Download
 
-1. Get `ShotSense-portable.exe` from the [latest release](https://github.com/mrspot-dev/shotsense/releases/latest).
+1. Get the `ShotSense-<version>-portable.exe` file from the [latest release](https://github.com/mrspot-dev/shotsense/releases/latest). There is no installer.
 2. Start it. ShotSense lives in the system tray.
 3. In the setup, choose "Skip: I only use it with Claude Code" if you do not want to add a key.
 4. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, select a region, press <kbd>C</kbd>, then paste into Claude Code.
